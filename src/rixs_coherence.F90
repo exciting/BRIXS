@@ -18,6 +18,7 @@
 ! 15 09 2025 - 2 Pol treatment
 ! 31 07 2026 - Use non-non_equilibrium occupations
 ! 26 08 2026 - Fixed argument-mismatch, split phdf5_read/phdf5_write by rank
+! 25 11 2026 - Corrected sign of the broadening: 1/(omega-E+i*broad)
 !
 !------------------------------------------------------------------------------
 program rixs_coherence
@@ -225,7 +226,7 @@ program rixs_coherence
           ! adjust t(1) by multiplication with frequency-dependent prefactor
           do lambda=1, t1_b%blocksize
             t1_b%zcontent(lambda)=(-1.0d0/(evals2_b%dcontent(lambda)*hartree_to_ev-inputparam%omega(w1) &
-              &+cmplx(0.0d0,inputparam%broad)))*t1_b%zcontent(lambda)
+              &-cmplx(0.0d0,inputparam%broad)))*t1_b%zcontent(lambda)
           end do
 
 
@@ -297,7 +298,7 @@ program rixs_coherence
                 ! adjust t(1) by multiplication with frequency-dependent prefactor
                 do lambda=1, t1_b%blocksize
                   t1_b%zcontent(lambda)=(-1.0d0/(evals2_b%dcontent(lambda)*hartree_to_ev-inputparam%omega(w1) &
-                    &+cmplx(0.0d0,inputparam%broad)))*t1_b%zcontent(lambda)
+                    &-cmplx(0.0d0,inputparam%broad)))*t1_b%zcontent(lambda)
                 end do
                 ! generate block of oscstr
                 alpha=1.0d0

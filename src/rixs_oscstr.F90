@@ -16,6 +16,7 @@
 ! REVISION HISTORY:
 ! 24 08 2026 - Bug fixing
 ! 26 08 2026 - Fixed argument-mismatch, split phdf5_read/phdf5_write by rank
+! 25 11 2026 - Corrected sign of the broadening: 1/(omega-E+i*broad)
 !------------------------------------------------------------------------------
 program rixs_oscstr
   use mod_phdf5
@@ -203,7 +204,7 @@ program rixs_oscstr
         ! adjust t(1) by multiplication with frequency-dependent prefactor
         do lambda=1, t1_b%blocksize
           t1_b%zcontent(lambda)=(-1.0d0/(evals2_b%dcontent(lambda)*hartree_to_ev-inputparam%omega(w1) &
-            &+cmplx(0.0d0,inputparam%broad)))*t1_b%zcontent(lambda)
+            &-cmplx(0.0d0,inputparam%broad)))*t1_b%zcontent(lambda)
         end do
         ! generate block of oscstr
         alpha=1.0d0
